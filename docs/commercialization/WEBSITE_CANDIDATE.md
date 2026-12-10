@@ -2,15 +2,23 @@
 
 Candidate implementation only. No commit, push, deployment, operator enablement, customer approval, billing or live provider test is performed by this website change.
 
-## Unified evaluation routes (2026-11-26 candidate)
+## Unified experience and evaluation routes (2026-12-10 candidate)
 
 The public product and campaign surfaces now distinguish:
 
-- **Try the free sandbox** — verified external Microsoft sign-in, one private
+- **Explore as a guest** — no registration and genuine, limited AI
+  conversations using approved public FEUS knowledge and sanitized examples.
+  Guest Preview has no customer connection, tools, approval cards, audit
+  records or execution authority. It uses an opaque short-lived session,
+  a separate bounded visitor-abuse identifier, server-side response and cost
+  limits, and no prompt text in conversion analytics.
+- **Start my free 14-day evaluation** — verified external Microsoft sign-in, one private
   synthetic-only UUID workspace, 14 days from backend-confirmed workspace
   readiness, and one reviewable reversible workflow. It does not target SQL1-FEG
-  or customer production systems.
-- **Evaluate FEUS for my team** — the existing assisted readiness and onboarding
+  or customer production systems. A guest may carry public context into this
+  route only through explicit consent and a short-lived, one-time cookie-bound
+  handoff.
+- **Evaluate FEUS for my organization** — the existing assisted readiness and onboarding
   route; the CTA opens a prefilled email draft to
   `info@feuselectronicsgroup.com`. Its 14-day controlled evaluation starts only
   after readiness acceptance, onboarding and administrator activation. The
@@ -22,9 +30,13 @@ membership. The earlier single-tenant statement below is historical evidence
 for the guided-customer rollout and is superseded for this separate sandbox
 identity path; customer tenant assignment controls remain unchanged.
 
-`/get-started` is the public step-by-step guide. It now contains the first
-15-minute sandbox path, hosted-versus-Expert boundary, repeatable evidence
-checks and commercial sequence without exposing target internals.
+`/get-started` is the public step-by-step guide. It now starts with Guest
+Preview, then the private evaluation, hosted-versus-Expert boundary, repeatable
+evidence checks and commercial sequence without exposing target internals.
+
+The draft privacy and trust pages explicitly disclose the guest cookies,
+60-minute guest-state retention, five-response and daily request limits,
+privacy-safe aggregate telemetry, and the separate inference-only boundary.
 
 `feus-platform/commercial-offers.yaml` in the distribution repository is the
 commercial source. The website vendors its public JSON, pins the normalized
