@@ -9,7 +9,8 @@ import { POSTURE } from '../data/publicStatus'
  */
 
 const controls = [
-  ['Identity', 'Every caller signs in with Microsoft Entra ID, and every API requires authentication. The runtime holds no client secret or provider key: it reaches Azure services with a managed identity, and requests with a missing or invalid token are refused.'],
+  ['Identity', 'Authenticated work requires Microsoft Entra ID. The public Guest Preview is a separate inference-only route with no customer principal, target or tenant authority. Customer, approval, execution and administration APIs still require verified authentication.'],
+  ['Guest Preview boundary', 'Guests use an approved Foundry model with no tool schemas, database connection, private knowledge source, approval capability or execution route. Server-side limits, structured output validation, short retention, PII/secret rejection and an independent feature flag enforce that boundary.'],
   ['Tenant isolation', 'Conversation history, audit chain, approval records and the spend ledger are keyed by tenant in durable storage and enforced on every read.'],
   ['Policy before execution', 'Each request is classified before any model is chosen. Eligibility and routing are deny-by-default, and governance gates fail closed.'],
   ['Human approval', 'Risk-sensitive actions are held for the approvers you designate. Approvals bind the request, target, action, environment, plan hash and expiry, and are never issued from a browser button or by a model.'],
@@ -31,9 +32,10 @@ export default function TrustSecurityPage() {
           <SectionLabel>Trust Center · Security</SectionLabel>
           <h1 className="section-heading text-4xl sm:text-5xl mt-4">Security by design</h1>
           <p className="mt-6 text-gray-300 leading-relaxed">
-            FEUS.ai is built so that every request is authenticated, authorized,
-            governed, and recorded. This page describes the controls in the
-            production service on Microsoft Azure and on the governed database path.
+            FEUS.ai is built so authenticated customer requests are authorized,
+            governed and recorded, while the optional public Guest Preview remains
+            isolated from customer infrastructure. This page describes the controls
+            in the production service on Microsoft Azure and on the governed database path.
           </p>
         </div>
       </section>

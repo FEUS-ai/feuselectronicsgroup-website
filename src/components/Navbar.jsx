@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown, ArrowRight, ExternalLink } from 'lucide-react'
 import BrandMark from './BrandMark'
 import { LAUNCH_URL } from '../data/cloudRuntime'
-import { ENTERPRISE_INTAKE_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 const primaryNavigation = [
   { name: 'Services', href: '/services' },
@@ -222,13 +222,19 @@ export default function Navbar() {
               href={ENTERPRISE_INTAKE_URL}
               className="btn-secondary ml-2 !min-h-11 !px-3.5 !py-2.5 inline-flex items-center"
             >
-              Evaluate FEUS for my team
+              Evaluate FEUS for my organization
             </a>
             <a
               href={SANDBOX_SIGNUP_URL}
+              className="btn-secondary ml-2 !min-h-11 !px-3.5 !py-2.5 inline-flex items-center"
+            >
+              Free 14-day evaluation
+            </a>
+            <a
+              href={GUEST_PREVIEW_URL}
               className="btn-primary ml-2 !min-h-11 !px-3.5 !py-2.5 inline-flex items-center"
             >
-              Try the free sandbox
+              Explore as a guest
             </a>
             <Link
               to="/demo"
@@ -290,11 +296,14 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
-            <a href={SANDBOX_SIGNUP_URL} className="btn-primary mt-5 w-full inline-flex items-center justify-center">
-              Try the free sandbox
+            <a href={GUEST_PREVIEW_URL} className="btn-primary mt-5 w-full inline-flex items-center justify-center">
+              Explore as a guest
+            </a>
+            <a href={SANDBOX_SIGNUP_URL} className="btn-secondary mt-3 w-full inline-flex items-center justify-center">
+              Start my free 14-day evaluation
             </a>
             <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary mt-3 w-full inline-flex items-center justify-center">
-              Evaluate FEUS for my team
+              Evaluate FEUS for my organization
             </a>
             <Link to="/demo" className="btn-secondary mt-3 w-full inline-flex items-center justify-center gap-2">
               Request a demo

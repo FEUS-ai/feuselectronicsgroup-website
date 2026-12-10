@@ -26,7 +26,7 @@ import { CalendlyButton } from '../components/CalendlyEmbed'
 import { SectionLabel, SectionHeader, CTAButton } from '../components/ui'
 import { AGENT_PORTFOLIO, POSTURE } from '../data/publicStatus'
 import { CLOUD_RUNTIME, LAUNCH_URL, ROUTING_MODES } from '../data/cloudRuntime'
-import { ENTERPRISE_INTAKE_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 const servicePaths = [
   {
@@ -181,16 +181,17 @@ function Hero() {
             Coordinate intelligent agents, enterprise controls, automation, model selection, audit evidence, and human approval through one secure operating experience.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={SANDBOX_SIGNUP_URL} className="btn-primary">Try the free sandbox</a>
-            <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">Evaluate FEUS for my team</a>
+            <a href={GUEST_PREVIEW_URL} className="btn-primary">Explore as a guest</a>
+            <a href={SANDBOX_SIGNUP_URL} className="btn-secondary">Start my free 14-day evaluation</a>
+            <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">Evaluate FEUS for my organization</a>
             <CTAButton to="/journey" variant="secondary">See the evaluation journey</CTAButton>
             <CTAButton to="/demo" variant="secondary">Request a demonstration</CTAButton>
             <CTAButton to="/get-started" variant="secondary">See the adoption path</CTAButton>
             <CTAButton to="/feus-ai" variant="secondary">Explore the platform</CTAButton>
           </div>
-          <p className="mt-4 text-sm text-slate-300">The sandbox starts when its private synthetic workspace is usable. The guided enterprise trial starts only after readiness and administrator activation. Review <Link to="/readiness" className="underline">customer readiness</Link> and <Link to="/packages" className="underline">engagement packages</Link>; no evaluation route creates automatic billing.</p>
+          <p className="mt-4 text-sm text-slate-300">Guest Preview is immediate, limited and infrastructure-free. The 14-day evaluation starts when its private synthetic workspace is usable. Enterprise adoption starts only after readiness and administrator activation. Review <Link to="/readiness" className="underline">customer readiness</Link> and <Link to="/packages" className="underline">engagement packages</Link>; no route creates automatic billing.</p>
           <p className="mt-4 max-w-2xl text-sm text-slate-300">
-            FEUS.ai is a product of FEUS Electronics Group and runs in production on Microsoft Azure. Start with a guided live demonstration led by a FEUS engineer, using Microsoft Foundry models, sample data, Microsoft Entra ID sign-in and an agreed budget. An offline walkthrough is also available.
+            FEUS.ai is a product of FEUS Electronics Group and runs in production on Microsoft Azure. Guest Preview uses approved Microsoft Foundry models and public FEUS knowledge. The evaluation adds Microsoft Entra ID sign-in, sample data, an agreed budget and a private synthetic workspace; enterprise adoption qualifies customer-specific identity and targets.
           </p>
           <p className="mt-4 text-sm text-slate-400">
             Already onboarded?{' '}
