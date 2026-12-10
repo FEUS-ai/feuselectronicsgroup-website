@@ -6,7 +6,7 @@ import WorkflowVisual from '../components/WorkflowVisual'
 import { SectionLabel, CTAButton, GlowDivider } from '../components/ui'
 import { POSTURE, PRODUCT_FAMILIES } from '../data/publicStatus'
 import { CLOUD_RUNTIME, LAUNCH_URL } from '../data/cloudRuntime'
-import { ENTERPRISE_INTAKE_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 const operatingPrinciples = [
   {
@@ -68,15 +68,16 @@ export default function FeusAiPage() {
               FEUS.ai coordinates agents, tools, policies, approvals, and evidence behind a unified operator experience. {POSTURE.architectureStatement}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={SANDBOX_SIGNUP_URL} className="btn-primary">Try the free sandbox</a>
-              <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">Evaluate FEUS for my team</a>
+              <a href={GUEST_PREVIEW_URL} className="btn-primary">Explore as a guest</a>
+              <a href={SANDBOX_SIGNUP_URL} className="btn-secondary">Start my free 14-day evaluation</a>
+              <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">Evaluate FEUS for my organization</a>
               <CTAButton to="/journey" variant="secondary">Evaluation journey</CTAButton>
               <CTAButton to="/demo" variant="secondary">Request a demonstration</CTAButton>
               <CTAButton to="/get-started" variant="secondary">See the adoption path</CTAButton>
               <CTAButton to="/agents" variant="secondary">Explore the agent portfolio</CTAButton>
             </div>
             <p className="mt-4 max-w-2xl text-sm text-slate-300">
-              {CLOUD_RUNTIME.environmentLabel}. Start with a guided live demonstration using Microsoft Foundry models and sample data, led by a FEUS engineer with an agreed budget, or choose an offline walkthrough.
+              {CLOUD_RUNTIME.environmentLabel}. Guest Preview provides genuine, limited AI conversations using approved public knowledge and sanitized examples. The authenticated evaluation uses Microsoft Entra ID, sample data and an agreed budget. Neither route grants customer access; enterprise onboarding adds separately qualified private workspaces and governed operations.
             </p>
             <p className="mt-4 text-sm text-slate-400">
               Already onboarded?{' '}
@@ -95,6 +96,33 @@ export default function FeusAiPage() {
               {POSTURE.availabilityQualifier}{' '}
               <Link to="/status" className="font-semibold text-feus-200 underline underline-offset-2">Capability status</Link>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-light py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionLabel tone="light">Choose your first step</SectionLabel>
+          <h2 className="section-heading mt-5 text-ink">The right experience for what you need now.</h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            <article className="surface-card p-6">
+              <p className="text-xs font-bold uppercase tracking-wide text-feus-800">Guest Preview</p>
+              <h3 className="mt-3 text-xl font-bold text-ink">Ask now, without registration</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">Five genuine AI responses per session, contextual follow-ups, representative DataOps scenarios and clear limits. No tool execution or customer access.</p>
+              <a href={GUEST_PREVIEW_URL} className="btn-primary mt-6 inline-flex">Explore as a guest</a>
+            </article>
+            <article className="surface-card p-6">
+              <p className="text-xs font-bold uppercase tracking-wide text-feus-800">Free 14-Day Evaluation</p>
+              <h3 className="mt-3 text-xl font-bold text-ink">Try governed work privately</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">An authenticated private synthetic evaluation workspace with persistent conversations, human approval, execution evidence and applicable usage limits.</p>
+              <a href={SANDBOX_SIGNUP_URL} className="btn-secondary mt-6 inline-flex">Start my free 14-day evaluation</a>
+            </article>
+            <article className="surface-card p-6">
+              <p className="text-xs font-bold uppercase tracking-wide text-feus-800">Enterprise Adoption</p>
+              <h3 className="mt-3 text-xl font-bold text-ink">Qualify your own environment</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">Customer-specific onboarding, approved connectivity, identity and policy integration, governed operations and the existing commercial process.</p>
+              <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary mt-6 inline-flex">Evaluate FEUS for my organization</a>
+            </article>
           </div>
         </div>
       </section>

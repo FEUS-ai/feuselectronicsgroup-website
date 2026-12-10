@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, PlayCircle, Building2, LogIn } from 'lucide-react'
-import { LAUNCH_URL } from '../data/cloudRuntime'
+import { ArrowRight, MessageSquareText, FlaskConical, Building2 } from 'lucide-react'
+import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 /**
  * AudiencePaths — the three things a visitor can actually do, kept apart.
@@ -21,38 +21,28 @@ export default function AudiencePaths({ className = '' }) {
     <div className={className}>
       <div className="grid gap-4 md:grid-cols-3">
         <PathCard
-          icon={PlayCircle}
-          eyebrow="Evaluating"
-          title="See it working"
-          body="A guided live session on the production Azure service, led by a FEUS engineer, with Microsoft Foundry models, sample data and an agreed budget. An offline walkthrough is also available."
-          action={<Link to="/demo" className="btn-primary inline-flex items-center justify-center gap-2 w-full">Request a demonstration<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-          note="Arranged with you at an agreed time."
+          icon={MessageSquareText}
+          eyebrow="No registration"
+          title="Guest Preview"
+          body="Ask genuine DataOps questions and continue in context using approved public knowledge and sanitized examples. No tools, customer infrastructure or evidence access."
+          action={<a href={GUEST_PREVIEW_URL} className="btn-primary inline-flex items-center justify-center gap-2 w-full">Explore as a guest<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
+          note={<span>Five genuine responses per guest session. <Link className="underline" to="/demo">Prefer a guided demonstration?</Link></span>}
+        />
+        <PathCard
+          icon={FlaskConical}
+          eyebrow="Authenticated · 14 days"
+          title="Private evaluation"
+          body="A private synthetic evaluation workspace with persistent conversations, governed workflows, human approval and execution evidence. The clock starts only when the workspace is usable."
+          action={<a href={SANDBOX_SIGNUP_URL} className="btn-secondary inline-flex items-center justify-center gap-2 w-full">Start free 14-day evaluation<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
+          note={<span>Synthetic data only; no production or customer target. <Link className="underline" to="/get-started">Review the evaluation onboarding path.</Link></span>}
         />
         <PathCard
           icon={Building2}
-          eyebrow="Adopting"
-          title="Run it in your organisation"
-          body="A scoped onboarding through identity, environments, connections, governance, budget policy, and validation before anything goes live."
-          action={<Link to="/get-started" className="btn-primary inline-flex items-center justify-center gap-2 w-full">See the adoption path<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-          note="Nine steps, shared between your team and ours."
-        />
-        <PathCard
-          icon={LogIn}
-          eyebrow="Already onboarded"
-          title="Sign in"
-          body="The browser workbench for people whose organisation has already granted them access."
-          action={(
-            <a
-              href={LAUNCH_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary inline-flex items-center justify-center gap-2 w-full"
-            >
-              Sign in
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          )}
-          note="Requires a Microsoft Entra account your organisation has granted. Sign-in will not create one."
+          eyebrow="Customer-specific"
+          title="Enterprise adoption"
+          body="Qualify identity, approved targets, policy, connectivity and governance for your organization through the existing readiness and commercial process."
+          action={<a href={ENTERPRISE_INTAKE_URL} className="btn-secondary inline-flex items-center justify-center gap-2 w-full">Evaluate my organization<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
+          note={<span>Customer infrastructure is never selected by Guest Preview. Sign-in will not create one. <Link className="underline" to="/get-started">Start the adoption path.</Link></span>}
         />
       </div>
     </div>

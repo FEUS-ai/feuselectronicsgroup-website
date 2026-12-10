@@ -155,8 +155,9 @@ test('commercial data has the four approximate calls, full pack and bounded walk
   assert.equal(resolveInquiry('intro').inquiryType, 'Request a FEUS.ai Intro')
   assert.equal(resolveInquiry('trial').inquiryType, 'FEUS.ai Readiness & Trial')
   const nav = read('src/components/Navbar.jsx')
-  assert.equal((nav.match(/Try the free sandbox/g) || []).length, 2)
-  assert.ok((nav.match(/Evaluate FEUS for my team/g) || []).length >= 2)
+  assert.ok((nav.match(/Explore as a guest/g) || []).length >= 2)
+  assert.ok((nav.match(/Start my free 14-day evaluation/g) || []).length >= 1)
+  assert.ok((nav.match(/Evaluate FEUS for my organization/g) || []).length >= 2)
   assert.match(nav, />\s*Sign in\s*</)
   assert.doesNotMatch(nav, /Sign in to FEUS/)
 })
@@ -166,8 +167,8 @@ test('commercial pages SSR retain journey boundaries, email fallback and accessi
   const server = await createServer({ root, cacheDir, server: { middlewareMode: true, watch: { ignored: () => true }, hmr: false, preTransformRequests: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, include: [] } })
   try {
     for (const [name, route, patterns] of [
-      ['CommercialJourneyPage', '/journey', [/Try the free sandbox/, /Evaluate FEUS for my team/, /Sign in/, /20–30/, /30–60/, /60–90/, /12–14/, /aria-pressed="true"/, /aria-live="polite"/, /Illustrative walkthrough/, /How engagements work/, /no automatic billing/i]],
-      ['TrialPage', '/trial', [/Try the free sandbox/, /Evaluate FEUS for my team/, /verified_private|private workspace is usable|workspace is usable/i, /No hidden start event/i, /day 12–14/i]],
+      ['CommercialJourneyPage', '/journey', [/Explore as a guest/, /Start my free 14-day evaluation/, /Evaluate FEUS for my organization/, /Sign in/, /20–30/, /30–60/, /60–90/, /12–14/, /aria-pressed="true"/, /aria-live="polite"/, /Illustrative walkthrough/, /How engagements work/, /no automatic billing/i]],
+      ['TrialPage', '/trial', [/Explore as a guest/, /Start my free 14-day evaluation/, /Evaluate FEUS for my organization/, /verified_private|private workspace is usable|workspace is usable/i, /No hidden start event/i, /day 12–14/i]],
       ['ReadinessPage', '/readiness', [/Hosted readiness/, /Expert installed readiness/, /all five gateway/, /do not need Git/, /not a browser-issued approval/, /customer-specific pack/]],
       ['PackagesPage', '/packages', [/\$2,500/, /\$7,500/, /Model usage classes/, /Frontier/, /no automatic billing/, /Contact sales/, /<caption>/, /scope="row"/]],
       ['ContactPage', '/contact?type=intro', [/Request a FEUS.ai Intro/, /disabled=""/, /name="privacyConsent"/, /required=""/, /tabindex="-1"/, /mailto:info@feuselectronicsgroup.com/, /confirm a time with you by email/, /draft privacy notice/]],
