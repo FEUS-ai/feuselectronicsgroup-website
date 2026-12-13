@@ -64,7 +64,7 @@ export default function PricingPage() {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href={ENTERPRISE_INTAKE_URL} className="btn-primary group">Evaluate FEUS for my team</a>
+            <a href={ENTERPRISE_INTAKE_URL} className="btn-primary group">Evaluate FEUS for my organization</a>
             <CTAButton to="/services" variant="secondary">Our services</CTAButton>
           </div>
         </div>

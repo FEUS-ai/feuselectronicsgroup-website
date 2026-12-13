@@ -3,13 +3,27 @@
   "contract_version": "1.0.0",
   "destinations": {
     "evaluation_landing": "https://feuselectronicsgroup.com/journey",
+    "guest_preview": "https://app.feuselectronicsgroup.com/",
     "sandbox_signup": "https://app.feuselectronicsgroup.com/?start=sandbox",
-    "enterprise_intake": "mailto:info@feuselectronicsgroup.com?subject=FEUS.ai%20team%20evaluation&body=Please%20help%20me%20evaluate%20FEUS.ai%20for%20my%20team.%0A%0ACompany%3A%0AName%3A%0ATarget%20outcome%3A%0A",
+    "enterprise_intake": "mailto:info@feuselectronicsgroup.com?subject=FEUS.ai%20organizational%20evaluation&body=Please%20help%20me%20evaluate%20FEUS.ai%20for%20my%20organization.%0A%0ACompany%3A%0AName%3A%0ATarget%20outcome%3A%0A",
     "pricing": "https://feuselectronicsgroup.com/pricing"
   },
   "offers": {
+    "guest_preview": {
+      "label": "Explore as a guest",
+      "route": "anonymous_preview",
+      "responses_per_session": 5,
+      "requests_per_day": 10,
+      "max_input_characters": 2000,
+      "max_output_tokens": 600,
+      "retention_minutes": 60,
+      "data_scope": "approved_public_knowledge_and_synthetic_examples",
+      "infrastructure_access": false,
+      "automatic_billing": false,
+      "availability": "runtime_configured"
+    },
     "free_sandbox": {
-      "label": "Try the free sandbox",
+      "label": "Start my free 14-day evaluation",
       "route": "self_service",
       "duration_days": 14,
       "start_event": "verified_private_workspace_ready",
@@ -25,14 +39,14 @@
       "assisted_access_url": "mailto:info@feuselectronicsgroup.com?subject=FEUS.ai%20assisted%20sandbox%20access&body=Please%20help%20me%20start%20a%20FEUS.ai%20synthetic%20sandbox%20evaluation.%0A%0AName%3A%0ACompany%3A%0A",
       "technical_limits": {
         "max_active_workspaces": 200,
-        "request_token_ceiling": 20000,
+        "request_token_ceiling": 64000,
         "output_token_limit": 1024,
         "estimated_monthly_cost_ceiling_usd": "2.00",
         "per_request_estimated_cost_ceiling_usd": "0.10"
       }
     },
     "enterprise_evaluation": {
-      "label": "Evaluate FEUS for my team",
+      "label": "Evaluate FEUS for my organization",
       "route": "guided_enterprise",
       "duration_days": 14,
       "start_event": "administrator_activation_after_readiness_acceptance",

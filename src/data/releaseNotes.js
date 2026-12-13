@@ -96,8 +96,20 @@ export const FAQ_ITEMS = [
     a: 'Two routes: the hosted production service on Microsoft Azure, used from the browser, and the Expert installed route for DBA/operator-led work in your environment. Both are configured for your organisation during onboarding.',
   },
   {
+    q: 'Can I try FEUS.ai without registering?',
+    a: 'Yes. Explore as a guest in Guest Preview and ask genuine DataOps questions with contextual follow-ups. The preview is limited to approved public knowledge and sanitized examples. It cannot connect to a database, run tools, create approvals or access customer evidence.',
+  },
+  {
+    q: 'How is Guest Preview different from the free evaluation?',
+    a: 'Guest Preview is immediate and requires no account, but is limited and short-lived. The free 14-day evaluation creates an authenticated private synthetic evaluation workspace with governed operations, human approval, persistent conversations and execution evidence.',
+  },
+  {
+    q: 'When does an organization need enterprise onboarding?',
+    a: 'Use enterprise onboarding for customer infrastructure, approved connectivity, organization identity and policy integration, governed operational execution and commercial adoption. Guest Preview never represents or implies access to customer systems.',
+  },
+  {
     q: 'How do trials and billing work?',
-    a: 'A 14-day controlled trial starts only after onboarding is complete. There is no automatic billing: packages are quoted per scope and payment is by proposal and invoice.',
+    a: 'A 14-day controlled trial starts only after onboarding is complete; the private synthetic evaluation starts when onboarding and workspace readiness are complete. There is no automatic billing: packages are quoted per scope and payment is by proposal and invoice.',
   },
   {
     q: 'How do I report a security concern?',

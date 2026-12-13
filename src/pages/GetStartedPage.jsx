@@ -12,7 +12,7 @@ import {
 } from '../data/cloudRuntime'
 import { POSTURE } from '../data/publicStatus'
 import CommercialNotice from '../components/CommercialNotice'
-import { ENTERPRISE_INTAKE_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 /**
  * /get-started — the client onboarding path (W-12).
@@ -68,10 +68,11 @@ export default function GetStartedPage() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href={SANDBOX_SIGNUP_URL} className="btn-primary">Try the free sandbox</a>
+            <a href={GUEST_PREVIEW_URL} className="btn-primary">Explore as a guest</a>
+            <a href={SANDBOX_SIGNUP_URL} className="btn-secondary">Start my free 14-day evaluation</a>
             <Link to="/journey" className="btn-secondary">Evaluation journey</Link>
             <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">
-              Evaluate FEUS for my team
+              Evaluate FEUS for my organization
             </a>
             <Link to="/demo" className="btn-secondary">
               See a demonstration first
@@ -100,14 +101,15 @@ export default function GetStartedPage() {
       <section className="py-12 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
         <div className="max-w-4xl mx-auto">
           <SectionLabel>Your first 15 minutes</SectionLabel>
-          <h2 className="text-2xl font-bold text-white mt-4">Start in the synthetic sandbox</h2>
+          <h2 className="text-2xl font-bold text-white mt-4">Start with Guest Preview, then keep your work in a private evaluation</h2>
           <ol className="mt-6 space-y-4 text-gray-300">
-            <li className="glass-card rounded-2xl p-6"><strong className="text-white">1 · Open and sign in.</strong> Select Try the free sandbox, acknowledge the synthetic-only terms, and complete Microsoft authentication. Personal accounts use the common sign-in route; invited organization guests can select Existing organization in the workbench.</li>
-            <li className="glass-card rounded-2xl p-6"><strong className="text-white">2 · Verify the workspace.</strong> FEUS should create or resume one private organization, show its synthetic-only evaluation target, and display the readiness/start time and 14-day expiry. A retry must not reset that expiry.</li>
-            <li className="glass-card rounded-2xl p-6"><strong className="text-white">3 · Start with Hello FEUS.</strong> Ask what the current workspace can do, which agents are available, and which targets are permitted. Confirm the human requester and execution identity separately.</li>
-            <li className="glass-card rounded-2xl p-6"><strong className="text-white">4 · Use synthetic data.</strong> Ask for 3 Customers and 5 related Orders with seed 42. Verify the exact row counts, foreign keys and downloadable output.</li>
-            <li className="glass-card rounded-2xl p-6"><strong className="text-white">5 · Review a reversible plan.</strong> Ask FEUS to plan one approved reversible setting change in the private sandbox without executing. Verify target, baseline, impact, rollback and plan hash. Cancel it once, then create a fresh plan if you want to approve and restore it.</li>
-            <li className="glass-card rounded-2xl p-6"><strong className="text-white">6 · Return.</strong> Sign out, sign in again and verify the same organization, conversation evidence and original expiry.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">1 · Explore as a guest.</strong> Ask a DataOps question without registration. Guest Preview uses genuine AI responses, approved public knowledge and sanitized examples, with no customer connections, tools, approvals or evidence claims.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">2 · Start an authenticated evaluation.</strong> Select Start my free 14-day evaluation, acknowledge the synthetic-only terms and complete Microsoft authentication. Eligible guest context can be carried through a one-time, short-lived handoff with explicit consent.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">3 · Verify the workspace.</strong> FEUS should create or resume one private organization, show its synthetic-only evaluation target, and display the readiness/start time and 14-day expiry. A retry must not reset that expiry.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">4 · Start with Hello FEUS.</strong> Ask what the current workspace can do, which agents are available, and which targets are permitted. Confirm the human requester and execution identity separately.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">5 · Use synthetic data.</strong> Ask for 3 Customers and 5 related Orders with seed 42. Verify the exact row counts, foreign keys and downloadable output.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">6 · Review a reversible plan.</strong> Ask FEUS to plan one approved reversible setting change in the private evaluation without executing. Verify target, baseline, impact, rollback and plan hash.</li>
+            <li className="glass-card rounded-2xl p-6"><strong className="text-white">7 · Return.</strong> Sign out, sign in again and verify the same organization, conversation evidence and original expiry.</li>
           </ol>
           <p className="mt-5 text-sm text-gray-400">The sandbox never connects to SQL1-FEG or a customer production system. Production, non-synthetic targets and destructive operations are outside this route.</p>
         </div>
@@ -261,7 +263,7 @@ export default function GetStartedPage() {
               href={SANDBOX_SIGNUP_URL}
               className="btn-primary"
             >
-              Try the free sandbox
+              Start my free 14-day evaluation
             </a>
             <a
               href={LAUNCH_URL}

@@ -35,8 +35,9 @@ const surfaces = [
   'src/components/Navbar.jsx',
 ].map(read).join('\n')
 
-assert.match(surfaces, /Try the free sandbox/)
-assert.match(surfaces, /Evaluate FEUS for my team/)
+assert.match(surfaces, /Explore as a guest/)
+assert.match(surfaces, /Start my free 14-day evaluation/)
+assert.match(surfaces, /Evaluate FEUS for my organization/)
 assert.match(surfaces, /Sign in/)
 assert.match(surfaces, /SANDBOX_SIGNUP_URL/)
 assert.doesNotMatch(read('src/pages/TrialPage.jsx'), /does not create accounts or activate trials/i)

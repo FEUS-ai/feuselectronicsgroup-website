@@ -48,10 +48,10 @@ export default function PrivacyPage() {
                 This notice covers the public website at feuselectronicsgroup.com.
               </p>
               <p>
-                It does not cover the FEUS.ai governed runtime at
-                app.feuselectronicsgroup.com, which is available only to people your
-                organisation has authorised. Data handling there is governed by the
-                agreement covering your deployment, and is summarised under{' '}
+                It also describes the public Guest Preview at
+                app.feuselectronicsgroup.com. Authenticated workspaces, customer
+                infrastructure and governed execution remain covered by the
+                agreement for your deployment and are summarised under{' '}
                 <Link to="/trust" className="text-accent-300 underline underline-offset-2">Trust</Link>.
               </p>
             </div>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4">What we collect</h2>
             <div className="glass-card rounded-2xl p-6 text-sm text-gray-300 leading-relaxed space-y-3">
-              <p className="text-white font-medium">Only what you type into a form.</p>
+              <p className="text-white font-medium">Contact details you submit, plus limited Guest Preview state when you use it.</p>
               <p>
                 When you submit the contact form we collect your first and last name,
                 email address, company, job title if you supply one, the interest area
@@ -73,9 +73,31 @@ export default function PrivacyPage() {
                 own notice. No blanket cookie-free claim covers those providers.
               </p>
               <p>
+                Guest Preview processes your submitted question with an approved
+                Microsoft Foundry model. It is intended for public, non-customer
+                questions only and rejects clear credentials and common personal or
+                financial value patterns. Do not enter customer records, secrets,
+                credentials, connection strings or production details.
+              </p>
+              <p>
+                The runtime uses an opaque HttpOnly guest-session cookie and a
+                separate short identifier for abuse controls. Conversation state is
+                short-lived, limited to the preview budget and kept in server-side
+                state for up to 60 minutes. Guest telemetry records only allowlisted
+                funnel events, aggregate token/cost data and pseudonymous session
+                hashes—not prompt text, raw IP addresses, credentials or customer
+                data. The durable abuse identifier expires after 30 days.
+              </p>
+              <p>
                 Our hosting provider records ordinary server logs, including IP address
                 and request details, for delivery, security, and abuse prevention. We
                 do not use those logs to identify individual visitors.
+              </p>
+              <p>
+                Guest conversations expire after the preview retention window.
+                A handoff to an authenticated evaluation occurs only after your
+                explicit consent and uses a short-lived, single-use token bound to
+                the same guest cookie.
               </p>
             </div>
           </div>
