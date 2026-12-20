@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, MessageSquareText, FlaskConical, Building2 } from 'lucide-react'
-import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_CONTACT_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 /**
  * AudiencePaths — the three things a visitor can actually do, kept apart.
@@ -41,7 +41,7 @@ export default function AudiencePaths({ className = '' }) {
           eyebrow="Customer-specific"
           title="Enterprise adoption"
           body="Qualify identity, approved targets, policy, connectivity and governance for your organization through the existing readiness and commercial process."
-          action={<a href={ENTERPRISE_INTAKE_URL} className="btn-secondary inline-flex items-center justify-center gap-2 w-full">Evaluate my organization<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
+          action={<Link to={ENTERPRISE_CONTACT_URL} className="btn-secondary inline-flex items-center justify-center gap-2 w-full">Evaluate my organization<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
           note={<span>Customer infrastructure is never selected by Guest Preview. Sign-in will not create one. <Link className="underline" to="/get-started">Start the adoption path.</Link></span>}
         />
       </div>

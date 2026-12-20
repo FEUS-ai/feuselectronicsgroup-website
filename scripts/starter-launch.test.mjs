@@ -138,7 +138,7 @@ test('Resend endpoint reports acceptance honestly with only local provider stubs
   const handler = createContactHandler({ rateCheck: async () => true })
   process.env.RESEND_API_KEY = ['fixture', 'provider', 'not', 'credential'].join('-')
   globalThis.fetch = () => { throw new Error('Network forbidden in contact tests') }
-  const req = { method: 'POST', headers: { origin: 'https://example.invalid' }, body: { firstName: '<Test>', lastName: 'User', email: 'test@example.invalid', company: 'Fixture', inquiryType: 'General Inquiry', message: 'Synthetic fixture only', privacyConsent: true, website: '' } }
+  const req = { method: 'POST', headers: { origin: 'https://example.invalid' }, body: { firstName: '<Test>', lastName: 'User', email: 'test@example.invalid', company: 'Fixture', inquiryType: 'General Inquiry', message: 'Synthetic fixture only', privacyConsent: true, website: '', attributionSource: 'website', campaign: '2027-commercial-launch', submissionId: '12345678-1234-4123-8123-1234567890ab' } }
   const response = () => ({ status(code) { this.code = code; return this }, json(body) { this.body = body; return this } })
   try {
     let calls = []

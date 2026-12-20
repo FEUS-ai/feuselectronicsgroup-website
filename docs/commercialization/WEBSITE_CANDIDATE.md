@@ -2,6 +2,96 @@
 
 Candidate implementation only. No commit, push, deployment, operator enablement, customer approval, billing or live provider test is performed by this website change.
 
+## 2027 commercial launch candidate (2026-12-19)
+
+This branch reconciles the public buyer journey against the 2026-12-19 repository
+and public-surface baseline. It does not deploy or grant production authority.
+
+### Checked source and public baseline
+
+| Area | Baseline | Observation / limitation |
+|---|---|---|
+| Website repository | `1dcc4eda69ac49eaf3b3d96269a862a7b0e524bb` on `main` at branch creation | The exact commit serving Vercel is not exposed by the public page, so the rendered behavior is observed evidence rather than an inferred source-to-production mapping. |
+| Distribution repository | `0c0496546f6d9f8d3cc8a29f239c963f5c4838ea` on `main` | Canonical authority for product and capability truth. No database, customer, permission or infrastructure operation was performed. |
+| Shared collateral repository | `ca1248aa35e40ab0fc3da63415c6e10f9ce4ed2f` on `main` | Shared pricing documents marked superseded remain historical only. |
+| Public website | `https://www.feuselectronicsgroup.com/`, `/pricing`, `/journey`, `/status` | Rendered navigation and CTA destinations were checked on 2026-12-19. The checked production page showed the approved price cards and no response-time or uptime commitment. |
+| Public app | `https://app.feuselectronicsgroup.com/` | Guest Preview was opened and a public slow-SQL Server question returned advisory guidance with four session responses and nine daily requests remaining. This proves public inference only, not a database connection, tool call, customer access, approval or governed executor. |
+| Dated product projection | `src/data/product-status.public.json` | Remains a pinned canonical observation, not a live monitor or authority for a new release. Customer browser acceptance, customer SQL and authenticated preview behavior remain separate checks. |
+
+The requested **FEUS.ai Business Model and Revenue Strategy 2027** document was
+not present in the inspected distribution, shared-collateral or website
+repositories. Internal financial forecasts and any unapproved 2027 prices are
+therefore not published. The canonical commercial source is distribution
+`docs/commercialization/PACKAGES_AND_ECONOMICS.md`, effective 2026-10-08:
+Starter $2,500/month, Professional $7,500/month, Enterprise custom, from
+$15,000 implementation, included model usage and list-price-plus-20% overage
+terms. The earlier shared pricing files are explicitly superseded and may not
+override that source. Support hours, report cadence, final taxes, currency
+terms, model-rate verification and metering evidence remain proposal-specific.
+
+### Buyer and evidence changes in this branch
+
+- The homepage and FEUS.ai page lead with SQL Server operations and clearly
+  separate read-only OracleOps preview and RequestOps/ITSM preview from the
+  governed SQL path.
+- The journey includes one labelled synthetic walkthrough: health assessment,
+  proposed change, denied approval branch and correlated sample reference. No
+  database or provider call is made by the walkthrough.
+- A labelled synthetic value report shows the agreed-input formula using
+  baseline minutes, assisted minutes, loaded rate and incremental fees. It is
+  not a customer result, forecast or guarantee.
+- Enterprise evaluation and package CTAs enter the guarded contact route.
+  Guest Preview and the synthetic sandbox retain their existing external
+  destinations, and direct email remains available.
+- The FEUS-specific contact form captures only business contact details,
+  intended workflow, environment type and consent. It rejects credentials and
+  customer records by policy, retains the honeypot and shared rate protection,
+  sends no inquiry content to rate control, and carries fixed non-sensitive
+  `website` / `2027-commercial-launch` attribution.
+- Provider submission and acknowledgement use stable idempotency keys so a
+  browser retry for the same submission does not intentionally send a duplicate.
+  Existing opaque workflow-handoff replay behavior remains in place.
+- Pricing cards no longer promise support or report terms that were not in the
+  approved public price book. Support, retention, report inputs, response
+  expectations and exclusions are signed-proposal terms. No automatic billing,
+  account creation, paid activation or runtime entitlement follows a form.
+- `/status` includes a dated public-observation card and explicitly says that
+  the observation confirms inference only. `/readiness` and `/trial` link
+  prerequisites, identity, data-handling and package limits to the trust and
+  status surfaces.
+
+### Acceptance and remaining decisions
+
+Local acceptance covers public rendering, pricing and CTA consistency, contract
+checks, contact validation and safe provider/rate fixtures, 390px layout, keyboard
+operation and the production build. The authenticated private evaluation,
+authenticated organization workflow, live Resend inbox and acknowledgement,
+live Redis rate service, actual provider pricing/meter records, legal approval of
+the privacy draft, and exact currently deployed revision still require the
+operator's action-specific acceptance.
+
+There is no release authorization in this work. Deployment must follow the
+existing reviewed-PR process. Before merge, the owner must confirm the 2027
+support/report commitments, verify the current provider price and usage meter,
+and complete live contact and authenticated evaluation checks. Private audit
+records, raw prompts, customer data and internal release identifiers must not
+be copied into the site.
+
+Validation recorded for this candidate: `npm test` passed 42 tests, including the
+production-truth pin, public-claims gate, contact fixtures and five new 2027
+commercial checks. `npm run build` passed with Vite. The documentation-impact
+check passed for `public_experience`, and the remote canonical product-truth hash
+comparison passed. Local Playwright checks covered `/`, `/packages`, `/journey`,
+`/contact?type=adoption#contact-form` and `/status` at 390×844 with no horizontal
+overflow; keyboard activation selected the Govern stage and the contact form
+rendered required workflow and environment selects.
+
+Rollback is website-only: if a preview is rejected, close the feature branch
+without merge. If the reviewed PR is merged and Vercel serves it, revert the
+website PR and redeploy the previously serving `main`; do not alter runtime,
+customer targets, billing, permissions or infrastructure to roll back website
+copy.
+
 ## Unified experience and evaluation routes (2026-12-10 candidate)
 
 The public product and campaign surfaces now distinguish:

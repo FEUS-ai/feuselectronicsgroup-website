@@ -6,7 +6,7 @@ import WorkflowVisual from '../components/WorkflowVisual'
 import { SectionLabel, CTAButton, GlowDivider } from '../components/ui'
 import { POSTURE, PRODUCT_FAMILIES } from '../data/publicStatus'
 import { CLOUD_RUNTIME, LAUNCH_URL } from '../data/cloudRuntime'
-import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_CONTACT_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 const operatingPrinciples = [
   {
@@ -70,7 +70,7 @@ export default function FeusAiPage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href={GUEST_PREVIEW_URL} className="btn-primary">Explore as a guest</a>
               <a href={SANDBOX_SIGNUP_URL} className="btn-secondary">Start my free 14-day evaluation</a>
-              <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">Evaluate FEUS for my organization</a>
+              <Link to={ENTERPRISE_CONTACT_URL} className="btn-secondary">Evaluate FEUS for my organization</Link>
               <CTAButton to="/journey" variant="secondary">Evaluation journey</CTAButton>
               <CTAButton to="/demo" variant="secondary">Request a demonstration</CTAButton>
               <CTAButton to="/get-started" variant="secondary">See the adoption path</CTAButton>
@@ -121,7 +121,7 @@ export default function FeusAiPage() {
               <p className="text-xs font-bold uppercase tracking-wide text-feus-800">Enterprise Adoption</p>
               <h3 className="mt-3 text-xl font-bold text-ink">Qualify your own environment</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">Customer-specific onboarding, approved connectivity, identity and policy integration, governed operations and the existing commercial process.</p>
-              <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary mt-6 inline-flex">Evaluate FEUS for my organization</a>
+              <Link to={ENTERPRISE_CONTACT_URL} className="btn-secondary mt-6 inline-flex">Evaluate FEUS for my organization</Link>
             </article>
           </div>
         </div>
@@ -132,9 +132,9 @@ export default function FeusAiPage() {
           <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
             <AnimatedSection>
               <SectionLabel tone="light">Operating model</SectionLabel>
-              <h2 className="section-heading mt-5 text-ink">From business request to accountable result.</h2>
+              <h2 className="section-heading mt-5 text-ink">From SQL Server health assessment to accountable change.</h2>
               <p className="mt-6 text-lg leading-relaxed text-slate-600">
-                FEUS.ai is designed to help teams automate consequential work without obscuring who asked, which controls applied, when a person had to decide, or what actually happened.
+                FEUS.ai is designed to help data teams assess a workload, draft a bounded change, hold the right human decision, and connect the result to evidence without implying that inference is execution.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <CTAButton to="/architecture" variant="dark">Explore architecture</CTAButton>

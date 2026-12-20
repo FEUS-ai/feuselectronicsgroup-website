@@ -1,6 +1,7 @@
 import { ArrowRight, Building2, FlaskConical, MessageSquareText } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import {
-  ENTERPRISE_INTAKE_URL,
+  ENTERPRISE_CONTACT_URL,
   ENTERPRISE_LABEL,
   GUEST_PREVIEW_LABEL,
   GUEST_PREVIEW_URL,
@@ -36,7 +37,7 @@ export default function EvaluationChoices({ sandboxPrimary = false }) {
       eyebrow: 'Guided enterprise evaluation · 14 days',
       title: ENTERPRISE_LABEL,
       detail: 'Start with readiness acceptance, scoped onboarding and administrator activation. Connect the evaluation to your actual workflow without bypassing identity, policy or target qualification.',
-      href: ENTERPRISE_INTAKE_URL,
+      href: ENTERPRISE_CONTACT_URL,
       secondary: 'Readiness comes first. The controlled clock starts only after successful administrator activation.',
       primary: false,
     },
@@ -44,19 +45,32 @@ export default function EvaluationChoices({ sandboxPrimary = false }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
-      {cards.map(({ key, icon: Icon, eyebrow, title, detail, href, secondary, primary }) => (
+      {cards.map(({ key, icon: Icon, eyebrow, title, detail, href, secondary }) => {
+        const primary = sandboxPrimary ? key === 'sandbox' : key === 'guest'
+        const action = (
+          <>
+            {title}
+            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+          </>
+        )
+        return (
         <article key={key} className={`commercial-card ${primary ? 'ring-2 ring-feus-500/50' : ''}`}>
           <Icon className="h-6 w-6 text-feus-700" aria-hidden="true" />
           <p className="mt-4 text-xs font-bold uppercase tracking-wide text-feus-700">{eyebrow}</p>
           <h3 className="mt-2">{title}</h3>
           <p className="mt-3">{detail}</p>
           <p className="mt-3 text-sm font-medium text-slate-600">{secondary}</p>
-          <a className={primary ? 'btn-primary mt-6 inline-flex' : 'btn-secondary mt-6 inline-flex'} href={href}>
-            {title}
-            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-          </a>
+          {href.startsWith('/') ? (
+            <Link className={primary ? 'btn-primary mt-6 inline-flex' : 'btn-secondary mt-6 inline-flex'} to={href}>
+              {action}
+            </Link>
+          ) : (
+            <a className={primary ? 'btn-primary mt-6 inline-flex' : 'btn-secondary mt-6 inline-flex'} href={href}>
+              {action}
+            </a>
+          )}
         </article>
-      ))}
+      )})}
     </div>
   )
 }

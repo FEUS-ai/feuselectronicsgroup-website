@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { CalendlyButton } from './CalendlyEmbed'
 import {
   ADD_ONS,
   MODEL_CLASSES,
@@ -42,11 +41,9 @@ export default function PriceBook() {
                 ))}
               </ul>
               <div className="mt-6">
-                {plan.id === 'enterprise' ? (
-                  <Link to="/contact?type=packages#contact-form" className="btn-secondary">{plan.cta}</Link>
-                ) : (
-                  <CalendlyButton>{plan.cta}</CalendlyButton>
-                )}
+                <Link to="/contact?type=packages#contact-form" className={plan.id === 'professional' ? 'btn-primary' : 'btn-secondary'}>
+                  {plan.cta}
+                </Link>
               </div>
             </article>
           ))}
@@ -127,6 +124,16 @@ export default function PriceBook() {
             <li key={note}>{note}</li>
           ))}
         </ul>
+      </section>
+      <section aria-labelledby="pricing-support-heading">
+        <div className="glass-card rounded-2xl p-6 text-sm text-gray-300">
+          <h2 id="pricing-support-heading" className="text-lg font-bold text-white">Support and reporting scope</h2>
+          <p className="mt-3 leading-relaxed">
+            Support hours, response expectations and report delivery are not blanket promises.
+            Your signed proposal states the covered hours, channels, escalation path, value-report
+            inputs and exclusions. A public plan card does not create an SLA or service entitlement.
+          </p>
+        </div>
       </section>
     </div>
   )

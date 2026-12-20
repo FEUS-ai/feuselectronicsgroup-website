@@ -10,7 +10,16 @@ import AnimatedSection from '../components/AnimatedSection'
 import { PageHero, SectionLabel, CTAButton, GlowDivider } from '../components/ui'
 import { CalendlyButton } from '../components/CalendlyEmbed'
 import SEO from '../components/SEO'
-import { inquiryTypes, resolveInquiry, focusContactForm } from '../data/contactNavigation'
+import {
+  CONTACT_CAMPAIGN,
+  CONTACT_SOURCE,
+  environmentTypes,
+  focusContactForm,
+  inquiryTypes,
+  needsEvaluationDetails,
+  resolveInquiry,
+  workflowTypes,
+} from '../data/contactNavigation'
 import { LIVE_DEMO } from '../data/demoExperience'
 
 const contactPaths = [
@@ -42,6 +51,10 @@ const contactPaths = [
 
 const fieldClass = 'w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-ink placeholder-slate-400 transition-colors focus:border-feus-600 focus:ring-2 focus:ring-feus-200'
 
+function createSubmissionId() {
+  return globalThis.crypto?.randomUUID?.() ?? ''
+}
+
 export default function ContactPage() {
   const [searchParams] = useSearchParams()
   const location = useLocation()
@@ -51,10 +64,13 @@ export default function ContactPage() {
   const requestedType = searchParams.get('type') || location.state?.inquiry
   const handoffToken = searchParams.get('handoff') || ''
   const isReviewMode = requestedType === 'review'
+  const [submissionId] = useState(createSubmissionId)
 
   const [formData, setFormData] = useState({
     firstName: '', lastName: '', email: '', company: '',
     jobTitle: '', message: '', website: '', privacyConsent: false,
+    workflow: '', environmentType: '',
+    attributionSource: CONTACT_SOURCE, campaign: CONTACT_CAMPAIGN,
     // Review-specific fields
     rating: 0,
     wouldRecommend: '',
@@ -68,6 +84,7 @@ export default function ContactPage() {
   const [activeHandoffToken, setActiveHandoffToken] = useState('')
   const [handoffLoading, setHandoffLoading] = useState(Boolean(handoffToken))
   const [handoffNotice, setHandoffNotice] = useState('')
+  const requestsEvaluationContext = !isReviewMode && needsEvaluationDetails(formData.inquiryType)
 
   useEffect(() => {
     let active = true
@@ -138,6 +155,7 @@ export default function ContactPage() {
         ...formData,
         message: formData.message + reviewSuffix,
         handoffToken: activeHandoffToken,
+        submissionId,
       })
 
       setSubmitted(true)
@@ -313,6 +331,9 @@ export default function ContactPage() {
                       </h3>
                       {/* Hidden field for form type */}
                       <input type="hidden" name="formType" value={formData.formType} />
+                      <input type="hidden" name="submissionId" value={submissionId} readOnly />
+                      <input type="hidden" name="attributionSource" value={formData.attributionSource} readOnly />
+                      <input type="hidden" name="campaign" value={formData.campaign} readOnly />
                       <form onSubmit={handleSubmit} className="space-y-6">
                         <p role="status" className="text-sm text-slate-700">
                           {contactAvailable ? 'Send your inquiry below and our team will follow up by email.' : 'The online form is temporarily unavailable.'}{' '}
@@ -388,6 +409,37 @@ export default function ContactPage() {
                           </select>
                         </div>
 
+                        {requestsEvaluationContext && (
+                          <div className="grid sm:grid-cols-2 gap-4">
+                            <div>
+                              <label htmlFor="workflow" className="block text-sm font-semibold text-slate-700 mb-1.5">Intended workflow *</label>
+                              <select
+                                id="workflow" name="workflow" required
+                                value={formData.workflow} onChange={handleChange}
+                                className={`${fieldClass} appearance-none`}
+                              >
+                                <option value="">Select a workflow...</option>
+                                {workflowTypes.map((workflow) => (
+                                  <option key={workflow} value={workflow}>{workflow}</option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label htmlFor="environmentType" className="block text-sm font-semibold text-slate-700 mb-1.5">Environment type *</label>
+                              <select
+                                id="environmentType" name="environmentType" required
+                                value={formData.environmentType} onChange={handleChange}
+                                className={`${fieldClass} appearance-none`}
+                              >
+                                <option value="">Select an environment...</option>
+                                {environmentTypes.map((environment) => (
+                                  <option key={environment} value={environment}>{environment}</option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+                        )}
+
                         {/* ─── Review-specific fields ─── */}
                         {isReviewMode && (
                           <>
@@ -455,7 +507,7 @@ export default function ContactPage() {
                             className={`${fieldClass} resize-y`}
                             placeholder={isReviewMode
                               ? 'What stood out during your demonstration or engagement? How could we improve? What would you tell a peer considering FEUS Electronics Group?'
-                              : 'Tell us about your current challenges and what you\'re looking to accomplish...'
+                              : 'Describe the business outcome and current constraints. Do not include credentials, connection strings, SQL data or customer records.'
                             }
                           />
                         </div>

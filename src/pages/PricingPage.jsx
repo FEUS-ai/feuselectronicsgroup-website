@@ -1,7 +1,8 @@
 import SEO from '../components/SEO'
+import { Link } from 'react-router-dom'
 import { SectionLabel, CTAButton } from '../components/ui'
 import PriceBook from '../components/PriceBook'
-import { ENTERPRISE_INTAKE_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_CONTACT_URL } from '../data/evaluationOffer'
 
 /**
  * /pricing — FEUS.ai platform pricing (published price book) followed by
@@ -64,7 +65,7 @@ export default function PricingPage() {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href={ENTERPRISE_INTAKE_URL} className="btn-primary group">Evaluate FEUS for my organization</a>
+            <Link to={ENTERPRISE_CONTACT_URL} className="btn-primary group">Evaluate FEUS for my organization</Link>
             <CTAButton to="/services" variant="secondary">Our services</CTAButton>
           </div>
         </div>
