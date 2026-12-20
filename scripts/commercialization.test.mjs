@@ -11,7 +11,13 @@ import handler, { createContactHandler } from '../api/contact.js'
 import { contactAvailable, consumeContactRate } from '../api/contactControls.js'
 import { readContactAvailability, readEvaluationHandoff, sendContact } from '../src/services/contactClient.js'
 import { JOURNEY_CALLS, READINESS_PACK, USE_CASE_STORIES } from '../src/data/commercialJourney.js'
-import { resolveInquiry } from '../src/data/contactNavigation.js'
+import {
+  CONTACT_CAMPAIGN,
+  CONTACT_SOURCE,
+  environmentTypes,
+  resolveInquiry,
+  workflowTypes,
+} from '../src/data/contactNavigation.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(join(root, path), 'utf8')
@@ -23,7 +29,7 @@ const configured = {
   CONTACT_RATE_LIMIT_SALT: 'synthetic-salt', CONTACT_SITE_ORIGIN: 'https://example.invalid',
 }
 const response = () => ({ headers: {}, setHeader(k, v) { this.headers[k] = v }, status(code) { this.code = code; return this }, json(body) { this.body = body; return this } })
-const request = () => ({ method: 'POST', headers: { origin: configured.CONTACT_SITE_ORIGIN }, socket: { remoteAddress: '192.0.2.1' }, body: { firstName: 'Test', lastName: 'User', email: 'test@example.invalid', company: 'Fixture', inquiryType: 'Request a FEUS.ai Intro', message: 'Synthetic inquiry', privacyConsent: true, website: '' } })
+const request = () => ({ method: 'POST', headers: { origin: configured.CONTACT_SITE_ORIGIN }, socket: { remoteAddress: '192.0.2.1' }, body: { firstName: 'Test', lastName: 'User', email: 'test@example.invalid', company: 'Fixture', inquiryType: 'Request a FEUS.ai Intro', message: 'Synthetic inquiry', privacyConsent: true, website: '', workflow: workflowTypes[0], environmentType: environmentTypes[0], attributionSource: CONTACT_SOURCE, campaign: CONTACT_CAMPAIGN, submissionId: '12345678-1234-4123-8123-1234567890ab' } })
 
 async function withConfig(callback) {
   const previous = Object.fromEntries(Object.keys(configured).map(key => [key, process.env[key]]))
@@ -65,7 +71,7 @@ test('server rejects whitespace, objects, oversized fields, wrong intents, honey
   await withConfig(async () => {
     let rates = 0
     const guarded = createContactHandler({ rateCheck: async () => { rates++; throw new Error('Should not call') } })
-    for (const patch of [{ firstName: ' ' }, { company: {} }, { message: 'x'.repeat(5001) }, { inquiryType: 'arbitrary' }, { website: 'bot.example' }, { privacyConsent: false }, { email: 'a@b.invalid\r\nBcc: injected@b.invalid' }]) {
+    for (const patch of [{ firstName: ' ' }, { company: {} }, { message: 'x'.repeat(5001) }, { inquiryType: 'arbitrary' }, { website: 'bot.example' }, { privacyConsent: false }, { email: 'a@b.invalid\r\nBcc: injected@b.invalid' }, { workflow: 'arbitrary' }, { environmentType: 'arbitrary' }, { attributionSource: 'untrusted' }, { campaign: 'untrusted' }, { submissionId: 'short' }]) {
       const req = request(); Object.assign(req.body, patch)
       const res = response(); await guarded(req, res)
       assert.equal(res.code, 400, JSON.stringify(patch).slice(0, 70))
@@ -74,6 +80,31 @@ test('server rejects whitespace, objects, oversized fields, wrong intents, honey
     const crossOrigin = request(); crossOrigin.headers.origin = 'https://attacker.invalid'
     const res = response(); await guarded(crossOrigin, res)
     assert.equal(res.code, 403)
+  })
+})
+
+test('qualified demand carries minimal context and uses a stable provider idempotency key', async () => {
+  await withConfig(async () => {
+    const sends = []
+    const handler = createContactHandler({
+      rateCheck: async () => true,
+      emailSender: async (message, options) => {
+        sends.push({ message, options })
+        return { data: { id: `provider-${sends.length}` }, error: null }
+      },
+    })
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const res = response()
+      await handler(request(), res)
+      assert.equal(res.code, 200)
+      assert.equal(res.body.delivery, 'provider_accepted')
+    }
+    assert.equal(sends.length, 4)
+    assert.equal(sends[0].options.idempotencyKey, sends[2].options.idempotencyKey)
+    assert.equal(sends[1].options.idempotencyKey, sends[3].options.idempotencyKey)
+    assert.match(sends[0].message.html, /Intended workflow/)
+    assert.match(sends[0].message.html, /website \/ 2027-commercial-launch/)
+    assert.doesNotMatch(JSON.stringify(sends[0].message), /192\.0\.2\.1|password|connection string/i)
   })
 })
 
@@ -170,7 +201,7 @@ test('commercial pages SSR retain journey boundaries, email fallback and accessi
       ['CommercialJourneyPage', '/journey', [/Explore as a guest/, /Start my free 14-day evaluation/, /Evaluate FEUS for my organization/, /Sign in/, /20–30/, /30–60/, /60–90/, /12–14/, /aria-pressed="true"/, /aria-live="polite"/, /Illustrative walkthrough/, /How engagements work/, /no automatic billing/i]],
       ['TrialPage', '/trial', [/Explore as a guest/, /Start my free 14-day evaluation/, /Evaluate FEUS for my organization/, /verified_private|private workspace is usable|workspace is usable/i, /No hidden start event/i, /day 12–14/i]],
       ['ReadinessPage', '/readiness', [/Hosted readiness/, /Expert installed readiness/, /all five gateway/, /do not need Git/, /not a browser-issued approval/, /customer-specific pack/]],
-      ['PackagesPage', '/packages', [/\$2,500/, /\$7,500/, /Model usage classes/, /Frontier/, /no automatic billing/, /Contact sales/, /<caption>/, /scope="row"/]],
+      ['PackagesPage', '/packages', [/\$2,500/, /\$7,500/, /Model usage classes/, /Frontier/, /no automatic billing/, /Discuss your package/, /<caption>/, /scope="row"/]],
       ['ContactPage', '/contact?type=intro', [/Request a FEUS.ai Intro/, /disabled=""/, /name="privacyConsent"/, /required=""/, /tabindex="-1"/, /mailto:info@feuselectronicsgroup.com/, /confirm a time with you by email/, /draft privacy notice/]],
       ['ArchitecturePage', '/architecture', [/official architecture reference/, /Available by engagement/, /<td>Preview<\/td>/, /<td>Roadmap<\/td>/, /feus-ai-architecture-reference.jpg/, /Snowflake/, /Databricks/, /Executive context/, /Technical context/, /Security context/]],
     ]) {

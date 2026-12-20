@@ -30,11 +30,17 @@ export const USE_CASE_STORIES = [
   {
     id: 'sql', title: 'A DBA investigates a slow workload', route: 'Expert route · governed SQL gateway',
     steps: [
-      'Intent · A DBA asks for a bounded read-only health assessment on an authorized target.',
-      'Govern · The governed gateway checks identity, target, policy, PII, action-specific approvals and audit readiness.',
-      'Execute · An approved diagnostic request runs through the SQL gateway. This walkthrough illustrates the flow; it does not connect to a database.',
-      'Verify · The scoped result and audit evidence are compared, and any proposed change is reviewed before execution.',
-      'Measure Value · Diagnostic effort, reproducible latency observations and avoided rework are compared with the agreed baseline.',
+      'Intent · A synthetic DBA requests a read-only SQL Server health assessment. Example observations identify CPU pressure, blocking and a slow query pattern without using customer infrastructure.',
+      'Govern · A proposed index change is drafted with target, expected impact and rollback. Policy checks identity, environment and the required operation-bound approval before execution.',
+      'Execute · In this illustrative branch, the approval is denied because the acceptance owner has not approved the plan hash. No database operation runs.',
+      'Verify · The illustrative assessment and denial carry the same sample correlation, EXAMPLE-SQL-HEALTH-001. This is demonstration text, not a private audit record or live receipt.',
+      'Measure Value · A value review can compare documented time and rework with the customer-agreed baseline; the sample does not assert savings or a production outcome.',
+    ],
+    output: [
+      ['Health assessment', 'Synthetic signal summary: CPU pressure, blocking and one slow query pattern.'],
+      ['Proposed change', 'One example index change with expected impact, rollback and plan hash.'],
+      ['Decision', 'Denied: the named acceptance owner did not approve this sample plan.'],
+      ['Correlated evidence', 'EXAMPLE-SQL-HEALTH-001 · illustrative only · no database call.'],
     ],
   },
   {

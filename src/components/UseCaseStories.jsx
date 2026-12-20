@@ -22,6 +22,19 @@ export default function UseCaseStories() {
     <div id="story-detail" className="commercial-story-detail" aria-live="polite" aria-atomic="true">
       <p>{story.steps[step]}</p>
     </div>
+    {story.output && (
+      <div className="mt-6 rounded-lg border border-slate-200 bg-white p-5">
+        <p className="text-xs font-bold uppercase tracking-wide text-feus-800">Illustrative output</p>
+        <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+          {story.output.map(([label, detail]) => (
+            <div key={label}>
+              <dt className="text-sm font-bold text-ink">{label}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-slate-600">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
     <div className="commercial-story-controls">
       <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous stage</button>
       <button type="button" disabled={step === 4} onClick={() => setStep(step + 1)}>Next stage</button>

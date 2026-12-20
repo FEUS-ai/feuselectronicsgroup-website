@@ -12,7 +12,7 @@ import {
 } from '../data/cloudRuntime'
 import { POSTURE } from '../data/publicStatus'
 import CommercialNotice from '../components/CommercialNotice'
-import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_CONTACT_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 /**
  * /get-started — the client onboarding path (W-12).
@@ -71,9 +71,9 @@ export default function GetStartedPage() {
             <a href={GUEST_PREVIEW_URL} className="btn-primary">Explore as a guest</a>
             <a href={SANDBOX_SIGNUP_URL} className="btn-secondary">Start my free 14-day evaluation</a>
             <Link to="/journey" className="btn-secondary">Evaluation journey</Link>
-            <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">
+            <Link to={ENTERPRISE_CONTACT_URL} className="btn-secondary">
               Evaluate FEUS for my organization
-            </a>
+            </Link>
             <Link to="/demo" className="btn-secondary">
               See a demonstration first
             </Link>

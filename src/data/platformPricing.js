@@ -14,14 +14,11 @@ export const PLATFORM_PLANS = [
     features: [
       'Up to 3 users',
       '1 database environment',
-      'Governed cloud workbench with Microsoft Entra ID sign-in',
       'FEUS Auto model routing across Economy models',
-      'Policy, PII protection and human approval controls',
-      'Audit trail with routing and cost evidence',
-      'Email support',
-      'Monthly value report',
+      'Governed workbench, policy, human approval and evidence controls within the approved scope',
+      'Support hours, onboarding and value reporting defined in the signed proposal',
     ],
-    cta: 'Request an intro',
+    cta: 'Discuss Starter',
   },
   {
     id: 'professional',
@@ -37,13 +34,10 @@ export const PLATFORM_PLANS = [
       'Up to 15 users',
       'Up to 5 database environments',
       'FEUS Auto routing across Economy and Balanced models',
-      'Custom policy rules and PII catalog',
-      'Production approval workflows',
-      'Hash-chained audit trail',
-      'Priority support',
-      'Quarterly business review',
+      'Customer-specific policy, identity and approval scope',
+      'Support hours, onboarding and value reviews defined in the signed proposal',
     ],
-    cta: 'Book a demo',
+    cta: 'Discuss Professional',
   },
   {
     id: 'enterprise',
@@ -56,13 +50,10 @@ export const PLATFORM_PLANS = [
     features: [
       'Organization-wide users and environments, per contract',
       'All model classes, including Premium and Frontier',
-      'Dedicated account team',
-      'Custom integrations and workflows',
-      'Executive value reporting',
-      'On-site onboarding and training',
-      'Annual security review',
+      'Committed usage pool and custom commercial terms',
+      'Integrations, support, onboarding and executive reporting scoped in the proposal',
     ],
-    cta: 'Contact sales',
+    cta: 'Discuss Enterprise',
   },
 ]
 
@@ -76,7 +67,7 @@ export const MODEL_CLASSES = [
 export const USAGE_TERMS = [
   'FEUS Auto routes every request to the lowest-cost eligible model that meets the task’s quality and policy requirements.',
   'Usage beyond your included amount is metered monthly at the Microsoft Foundry list price of the model used, plus a 20% governance and routing fee.',
-  'Every turn records its estimated cost, and tenant budgets cap monthly and frontier spend.',
+  'Every turn records an estimated cost basis. Provider rates and the operational meter must be verified at quotation and billed from agreed records, not from website estimates.',
 ]
 
 export const ADD_ONS = [
@@ -95,7 +86,8 @@ export const SERVICE_PACKAGES = [
 ]
 
 export const PRICING_NOTES = [
-  'Prices in USD, exclusive of taxes. Final terms are set in your signed proposal.',
-  'Every engagement starts with an intro call and discovery; a 14-day guided evaluation follows readiness and onboarding.',
-  'Invoiced by FEUS Electronics Group. No automatic billing.',
+  'Prices are in USD, exclusive of taxes. Users, environments, currency terms, taxes, support hours, retention and reporting are fixed in your signed proposal.',
+  'Included usage, model-class eligibility and any overage are customer-specific commercial terms. The provider rate and meter must be current and agreed before quoting or invoicing.',
+  'A 14-day evaluation follows the stated readiness boundary. It does not create an account entitlement, production connection, paid subscription or invoice.',
+  'Payment is explicit and invoiced by FEUS Electronics Group. No automatic billing or conversion.',
 ]

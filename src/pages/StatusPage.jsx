@@ -4,6 +4,7 @@ import SEO from '../components/SEO'
 import StatusBadge from '../components/StatusBadge'
 import { SectionLabel } from '../components/ui'
 import CloudEvidence from '../components/CloudEvidence'
+import { PUBLIC_OBSERVATION } from '../data/launchEvidence'
 import {
   ENTERPRISE_CAPABILITY_AVAILABILITY,
   OPERATIONAL_SERVICES,
@@ -34,6 +35,20 @@ export default function StatusPage() {
           </p>
           <p className="mt-3 text-sm text-gray-500">{PLATFORM_STATUS.basis}</p>
           <div className="mt-6"><CloudEvidence /></div>
+          <div className="mt-6 rounded-lg border border-white/10 bg-white/[0.03] p-6">
+            <p className="text-xs font-bold uppercase tracking-wide text-feus-300">Public observation · {PUBLIC_OBSERVATION.observedAt}</p>
+            <h2 className="mt-2 text-xl font-bold text-white">{PUBLIC_OBSERVATION.title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-gray-300">{PUBLIC_OBSERVATION.result}</p>
+            <p className="mt-3 text-sm font-semibold leading-relaxed text-amber-200">{PUBLIC_OBSERVATION.boundary}</p>
+            <a href={PUBLIC_OBSERVATION.surface} className="mt-4 inline-flex text-sm font-bold text-feus-300 underline underline-offset-4">Open the observed public surface</a>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-gray-400">
+              {PUBLIC_OBSERVATION.limitations.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-4">
+              <Link to="/trial" className="btn-secondary">Evaluation boundaries</Link>
+              <Link to="/readiness" className="btn-secondary">Readiness prerequisites</Link>
+            </div>
+          </div>
         </div>
       </section>
 

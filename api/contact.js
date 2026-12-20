@@ -1,5 +1,12 @@
 import { contactAvailable, consumeContactRate } from './contactControls.js';
-import { inquiryTypes } from '../src/data/contactNavigation.js';
+import {
+  CONTACT_CAMPAIGN,
+  CONTACT_SOURCE,
+  environmentTypes,
+  inquiryTypes,
+  needsEvaluationDetails,
+  workflowTypes,
+} from '../src/data/contactNavigation.js';
 import {
   claimEvaluationHandoff,
   completeEvaluationHandoff,
@@ -44,6 +51,10 @@ const LIMITS = {
   jobTitle: 200,
   inquiryType: 100,
   message: 5000,
+  workflow: 100,
+  environmentType: 100,
+  attributionSource: 40,
+  campaign: 80,
 };
 
 /** Trim, bound, strip control characters, then escape for HTML. */
@@ -74,6 +85,7 @@ export function createContactHandler({
   rateCheck = consumeContactRate,
   handoffClaim = claimEvaluationHandoff,
   handoffComplete = completeEvaluationHandoff,
+  emailSender,
 } = {}) {
 return async function handler(req, res) {
   res.setHeader?.('Cache-Control', 'no-store');
@@ -89,20 +101,40 @@ return async function handler(req, res) {
     return res.status(403).json({ error: 'Origin not permitted' });
   }
   if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) return res.status(400).json({ error: 'Invalid submission' });
-  const { firstName, lastName, email, company, jobTitle, inquiryType, message } = req.body || {};
+  const {
+    firstName,
+    lastName,
+    email,
+    company,
+    jobTitle,
+    inquiryType,
+    message,
+    workflow,
+    environmentType,
+    attributionSource,
+    campaign,
+  } = req.body || {};
   const handoffToken = String(req.body.handoffToken || '');
+  const submissionId = String(req.body.submissionId || '');
 
   for (const [field, limit] of Object.entries(LIMITS)) {
     const value = req.body[field];
-    if (field === 'jobTitle' && value === undefined) continue;
+    if (['jobTitle', 'workflow', 'environmentType'].includes(field) && value === undefined) continue;
     if (typeof value !== 'string' || value.length > limit ||
-        (field !== 'jobTitle' && !value.trim()) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) {
+        (!['jobTitle', 'workflow', 'environmentType'].includes(field) && !value.trim()) ||
+        /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) {
       return res.status(400).json({ error: 'Invalid or oversized fields' });
     }
   }
   if (!inquiryTypes.includes(inquiryType) || req.body.privacyConsent !== true ||
       (req.body.website !== undefined && req.body.website !== '')) return res.status(400).json({ error: 'Invalid submission or missing privacy consent' });
   if (handoffToken && !/^[A-Za-z0-9_-]{32,96}$/.test(handoffToken)) return res.status(400).json({ error: 'Invalid handoff token' });
+  if (!/^[A-Za-z0-9_-]{32,96}$/.test(submissionId)) return res.status(400).json({ error: 'Invalid submission identifier' });
+  if (attributionSource !== CONTACT_SOURCE || campaign !== CONTACT_CAMPAIGN) return res.status(400).json({ error: 'Invalid attribution' });
+  if (needsEvaluationDetails(inquiryType) &&
+      (!workflowTypes.includes(workflow) || !environmentTypes.includes(environmentType))) {
+    return res.status(400).json({ error: 'Intended workflow and environment type are required for this inquiry' });
+  }
 
   // Basic email validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -118,6 +150,10 @@ return async function handler(req, res) {
     jobTitle: clean(jobTitle, LIMITS.jobTitle),
     inquiryType: clean(inquiryType, LIMITS.inquiryType),
     message: clean(message, LIMITS.message),
+    workflow: clean(workflow, LIMITS.workflow),
+    environmentType: clean(environmentType, LIMITS.environmentType),
+    attributionSource: clean(attributionSource, LIMITS.attributionSource),
+    campaign: clean(campaign, LIMITS.campaign),
   };
 
   try {
@@ -155,13 +191,17 @@ return async function handler(req, res) {
     // ═══════════════════════════════════════════
     // PROVIDER: Resend (recommended)
     // ═══════════════════════════════════════════
-    const { Resend } = await import('resend');
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    let send = emailSender;
+    if (!send) {
+      const { Resend } = await import('resend');
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      send = (message, options) => resend.emails.send(message, options);
+    }
 
     const toEmail = process.env.CONTACT_EMAIL_TO;
     const fromEmail = process.env.CONTACT_EMAIL_FROM;
 
-    const notification = await resend.emails.send({
+    const notification = await send({
       from: fromEmail,
       to: [toEmail],
       replyTo: email.trim(),
@@ -195,6 +235,18 @@ return async function handler(req, res) {
               <td style="padding: 8px 0; color: #9ca3af; font-size: 13px;">Interest Area</td>
               <td style="padding: 8px 0; color: #f3f4f6; font-size: 14px;">${safe.inquiryType}</td>
             </tr>
+            ${safe.workflow ? `<tr>
+              <td style="padding: 8px 0; color: #9ca3af; font-size: 13px;">Intended workflow</td>
+              <td style="padding: 8px 0; color: #f3f4f6; font-size: 14px;">${safe.workflow}</td>
+            </tr>` : ''}
+            ${safe.environmentType ? `<tr>
+              <td style="padding: 8px 0; color: #9ca3af; font-size: 13px;">Environment</td>
+              <td style="padding: 8px 0; color: #f3f4f6; font-size: 14px;">${safe.environmentType}</td>
+            </tr>` : ''}
+            <tr>
+              <td style="padding: 8px 0; color: #9ca3af; font-size: 13px;">Attribution</td>
+              <td style="padding: 8px 0; color: #f3f4f6; font-size: 14px;">${safe.attributionSource} / ${safe.campaign}</td>
+            </tr>
           </table>
           
           <div style="margin-top: 20px; padding: 16px; background: rgba(255,255,255,0.04); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
@@ -209,9 +261,11 @@ return async function handler(req, res) {
           </div>
         </div>
       `,
-    }, handoffToken && req.handoffDeliveryClaimId
-      ? { idempotencyKey: req.handoffDeliveryClaimId }
-      : undefined);
+    }, {
+      idempotencyKey: handoffToken && req.handoffDeliveryClaimId
+        ? req.handoffDeliveryClaimId
+        : `feus-contact-${submissionId}`,
+    });
 
     // Resend can resolve with an error instead of rejecting. Never report success.
     if (notification.error || !notification.data?.id) {
@@ -220,7 +274,7 @@ return async function handler(req, res) {
 
     // Acknowledgement failure must not misreport an accepted inquiry as unsent.
     const booking = bookingUrl();
-    const acknowledgement = await resend.emails.send({
+    const acknowledgement = await send({
       from: fromEmail,
       to: [email],
       replyTo: toEmail,
@@ -248,7 +302,7 @@ return async function handler(req, res) {
           </p>
         </div>
       `,
-    }).catch(() => ({ error: true }));
+    }, { idempotencyKey: `feus-ack-${submissionId}` }).catch(() => ({ error: true }));
 
     let handoffRecorded = !handoffToken;
     if (handoffToken) {

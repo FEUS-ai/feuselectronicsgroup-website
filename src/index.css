@@ -270,6 +270,15 @@
 .commercial-story-steps { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
 .commercial-story-detail { border-left: 3px solid #7dd3fc; padding: .5rem 1rem; min-height: 7rem; }
 .commercial-route { color: #7dd3fc; font-weight: 700; }
+.commercial-value-report { padding: 1.5rem; background: #0c2038; border: 1px solid #334155; border-radius: 1rem; }
+.commercial-value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.commercial-value-grid > div { border-top: 1px solid #334155; padding-top: .75rem; }
+.commercial-value-grid dt { color: #7dd3fc; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.commercial-value-grid dd { margin-top: .25rem; color: white; font-weight: 600; }
+.commercial-value-result { display: grid; gap: .4rem; margin-top: 1.5rem; padding: 1rem; border: 1px solid #64748b; border-radius: .75rem; background: #061326; }
+.commercial-value-result span { color: #7dd3fc; font-size: .85rem; font-weight: 700; text-transform: uppercase; }
+.commercial-value-result strong { color: white; font-size: 1.75rem; }
+.commercial-value-result code { overflow-wrap: anywhere; color: #cbd5e1; }
 .commercial-page :focus-visible, .commercial-notice :focus-visible { outline: 3px solid #fbbf24; outline-offset: 4px; }
 .contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {

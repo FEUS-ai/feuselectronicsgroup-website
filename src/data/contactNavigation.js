@@ -20,6 +20,38 @@ export const inquiryTypes = [
   'FEUS.ai Readiness & Trial',
 ]
 
+export const workflowTypes = [
+  'SQL Server health and operations',
+  'Oracle preview and observation',
+  'Request intake and ITSM preview',
+  'Model, policy and governance evaluation',
+  'Data and synthetic test-data workflow',
+  'Not yet defined',
+]
+
+export const environmentTypes = [
+  'Synthetic or sample data only',
+  'Development',
+  'Test or QA',
+  'Staging or UAT',
+  'Production with named human approval',
+  'Not yet determined',
+]
+
+export const CONTACT_SOURCE = 'website'
+export const CONTACT_CAMPAIGN = '2027-commercial-launch'
+
+const qualifiedInquiryTypes = new Set([
+  'Request a Guided Live FEUS.ai Demonstration',
+  'Managed Database Operations',
+  'Governance & Security',
+  'FEUS.ai Adoption & Onboarding',
+  'Request an Offline Fixture Demonstration',
+  'Request a FEUS.ai Intro',
+  'FEUS.ai Packages & Commercial Scope',
+  'FEUS.ai Readiness & Trial',
+])
+
 const queryInquiryTypes = {
   demo: inquiryTypes[0],
   database: inquiryTypes[1],
@@ -47,6 +79,10 @@ const queryInquiryTypes = {
   packages: inquiryTypes[16],
   readiness: inquiryTypes[17],
   trial: inquiryTypes[17],
+}
+
+export function needsEvaluationDetails(type) {
+  return qualifiedInquiryTypes.has(type)
 }
 
 export function resolveInquiry(type) {

@@ -26,7 +26,7 @@ import { CalendlyButton } from '../components/CalendlyEmbed'
 import { SectionLabel, SectionHeader, CTAButton } from '../components/ui'
 import { AGENT_PORTFOLIO, POSTURE } from '../data/publicStatus'
 import { CLOUD_RUNTIME, LAUNCH_URL, ROUTING_MODES } from '../data/cloudRuntime'
-import { ENTERPRISE_INTAKE_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
+import { ENTERPRISE_CONTACT_URL, GUEST_PREVIEW_URL, SANDBOX_SIGNUP_URL } from '../data/evaluationOffer'
 
 const servicePaths = [
   {
@@ -173,17 +173,17 @@ function Hero() {
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <SectionLabel>FEUS.ai enterprise operating platform</SectionLabel>
+          <SectionLabel>FEUS.ai · SQL Server operations first</SectionLabel>
           <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl text-balance">
-            FEUS.ai: governed intelligence for real operations.
+            Govern SQL Server operations with accountable AI.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-200 sm:text-xl text-pretty">
-            Coordinate intelligent agents, enterprise controls, automation, model selection, audit evidence, and human approval through one secure operating experience.
+            Give data leaders a clear path from health assessment to proposed change, human decision and correlated evidence—before qualifying a connected operation.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={GUEST_PREVIEW_URL} className="btn-primary">Explore as a guest</a>
             <a href={SANDBOX_SIGNUP_URL} className="btn-secondary">Start my free 14-day evaluation</a>
-            <a href={ENTERPRISE_INTAKE_URL} className="btn-secondary">Evaluate FEUS for my organization</a>
+            <Link to={ENTERPRISE_CONTACT_URL} className="btn-secondary">Evaluate FEUS for my organization</Link>
             <CTAButton to="/journey" variant="secondary">See the evaluation journey</CTAButton>
             <CTAButton to="/demo" variant="secondary">Request a demonstration</CTAButton>
             <CTAButton to="/get-started" variant="secondary">See the adoption path</CTAButton>
@@ -192,6 +192,9 @@ function Hero() {
           <p className="mt-4 text-sm text-slate-300">Guest Preview is immediate, limited and infrastructure-free. The 14-day evaluation starts when its private synthetic workspace is usable. Enterprise adoption starts only after readiness and administrator activation. Review <Link to="/readiness" className="underline">customer readiness</Link> and <Link to="/packages" className="underline">engagement packages</Link>; no route creates automatic billing.</p>
           <p className="mt-4 max-w-2xl text-sm text-slate-300">
             FEUS.ai is a product of FEUS Electronics Group and runs in production on Microsoft Azure. Guest Preview uses approved Microsoft Foundry models and public FEUS knowledge. The evaluation adds Microsoft Entra ID sign-in, sample data, an agreed budget and a private synthetic workspace; enterprise adoption qualifies customer-specific identity and targets.
+          </p>
+          <p className="mt-4 max-w-2xl text-sm text-slate-300">
+            OracleOps is a read-only preview through a scoped engagement. RequestOps is a service-request and ITSM preview; neither is represented as the SQL Server governed execution path.
           </p>
           <p className="mt-4 text-sm text-slate-400">
             Already onboarded?{' '}
@@ -312,9 +315,9 @@ function PlatformSection() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <AnimatedSection>
             <SectionLabel>FEUS.ai</SectionLabel>
-            <h2 className="section-heading mt-5 text-white text-balance">Governed intelligence for real operations.</h2>
+            <h2 className="section-heading mt-5 text-white text-balance">SQL Server governance, plus capability-scoped expansion.</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-300">
-              {POSTURE.valueStatement} Human intent, policy, identity, approvals, and evidence remain part of the operating model.
+              Start with qualified SQL Server observation and governed change workflows. OracleOps and RequestOps remain clearly labelled previews, with separate evidence and onboarding boundaries.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-200">
               {POSTURE.engagementModel}
